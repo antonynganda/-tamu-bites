@@ -1,1 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tamu Bites | Admin Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    body{background:#f4f5f1}.admin-layout{display:grid;grid-template-columns:235px 1fr;min-height:100vh}.admin-side{background:#203329;color:white;padding:28px 20px}.admin-side .brand{color:white;margin-bottom:55px}.admin-side nav a{display:block;padding:13px 12px;color:#c5cec6;font-size:12px;border-radius:4px;margin:5px 0}.admin-side nav a.active,.admin-side nav a:hover{background:#34483c;color:white}.admin-main{padding:35px;min-width:0}.admin-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}.admin-top h1{font:700 30px var(--serif)}.admin-top p{font-size:11px;color:#888}.admin-badge{font-size:10px;background:#e9efe9;color:#34533e;padding:8px 12px;border-radius:20px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.stat,.admin-panel{background:white;padding:22px;border:1px solid #e8eae4;border-radius:6px}.stat span{font-size:10px;color:#888}.stat strong{display:block;font:700 26px var(--serif);margin-top:8px}.admin-panel{margin-top:22px}.panel-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.panel-title h2{font-size:20px}.demo-label{font-size:9px;color:#a47b3c;background:#f7f0e4;padding:6px 9px}.admin-table{width:100%;border-collapse:collapse;font-size:11px}.admin-table th,.admin-table td{text-align:left;padding:13px 10px;border-bottom:1px solid #eee}.admin-table th{color:#888;font-weight:600}.status{color:#8a6a2e;background:#f7f0e4;padding:5px 8px;border-radius:20px;font-size:9px}.admin-note{font-size:11px;color:#777;line-height:1.7;margin-top:16px}.back-link{font-size:11px;color:#a47b3c}@media(max-width:800px){.admin-layout{grid-template-columns:1fr}.admin-side{padding:16px}.admin-side .brand{margin-bottom:15px}.admin-side nav{display:flex;flex-wrap:wrap}.admin-side nav a{padding:8px}.admin-main{padding:20px}.stats{grid-template-columns:repeat(2,1fr)}.admin-table{min-width:560px}.table-wrap{overflow:auto}}
+  </style>
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="admin-side"><a class="brand" href="index.html"><span class="brand-mark"><i class="fa-solid fa-utensils"></i></span><span>Tamu <b>Bites</b><small>ADMIN PREVIEW</small></span></a><nav><a class="active" href="#">▦ &nbsp; Overview</a><a href="#orders">▤ &nbsp; Orders</a><a href="#reservations">▣ &nbsp; Reservations</a><a href="index.html">↗ &nbsp; View website</a></nav></aside>
+  <main class="admin-main">
+    <div class="admin-top"><div><h1>Dashboard overview</h1><p>Welcome back. Here's a snapshot of your restaurant.</p></div><span class="admin-badge">FRONTEND DEMO</span></div>
+    <div class="stats"><div class="stat"><span>Total orders (demo)</span><strong id="orderCount">0</strong></div><div class="stat"><span>Reservations (demo)</span><strong id="reservationCount">0</strong></div><div class="stat"><span>Demo sales</span><strong id="salesTotal">KSh 0</strong></div><div class="stat"><span>Menu items</span><strong>8</strong></div></div>
+    <section class="admin-panel" id="orders"><div class="panel-title"><h2>Recent orders</h2><span class="demo-label">LOCAL BROWSER DATA</span></div><div class="table-wrap"><table class="admin-table"><thead><tr><th>Reference</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr></thead><tbody id="ordersBody"></tbody></table></div><p class="admin-note" id="ordersEmpty">No demo orders yet. Place an order on the website and it will appear here in this browser.</p></section>
+    <section class="admin-panel" id="reservations"><div class="panel-title"><h2>Reservation requests</h2><span class="demo-label">LOCAL BROWSER DATA</span></div><div class="table-wrap"><table class="admin-table"><thead><tr><th>Guest</th><th>Phone</th><th>Date</th><th>Time</th><th>Guests</th><th>Status</th></tr></thead><tbody id="reservationsBody"></tbody></table></div><p class="admin-note" id="reservationsEmpty">No demo reservations yet.</p></section>
+    <p class="admin-note">Important: this is only a visual frontend preview. It has no real admin authentication or database connection. We will build secure staff login, role permissions and database-backed management in the PHP + MySQL stage.</p>
+    <a class="back-link" href="index.html">← Back to Tamu Bites website</a>
+  </main>
+</div>
+<script>
+const orders=JSON.parse(localStorage.getItem("tamuOrders")||"[]");
+const bookings=JSON.parse(localStorage.getItem("tamuReservations")||"[]");
+const money=n=>"KSh "+Number(n).toLocaleString("en-KE");
+document.getElementById("orderCount").textContent=orders.length;
+document.getElementById("reservationCount").textContent=bookings.length;
+document.getElementById("salesTotal").textContent=money(orders.reduce((s,o)=>s+o.total,0));
+document.getElementById("ordersBody").innerHTML=orders.slice().reverse().map(o=>`<tr><td>${o.code}</td><td>${o.customer.customer}</td><td>${o.items.reduce((s,i)=>s+i.qty,0)} items</td><td>${money(o.total)}</td><td><span class="status">${o.status}</span></td></tr>`).join("");
+document.getElementById("reservationsBody").innerHTML=bookings.slice().reverse().map(b=>`<tr><td>${b.name}</td><td>${b.phone}</td><td>${b.date}</td><td>${b.time}</td><td>${b.guests}</td><td><span class="status">${b.status}</span></td></tr>`).join("");
+if(orders.length)document.getElementById("ordersEmpty").style.display="none";
+if(bookings.length)document.getElementById("reservationsEmpty").style.display="none";
+</script>
+</body></html>
 
