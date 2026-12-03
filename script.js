@@ -139,7 +139,7 @@ document.getElementById("trackingForm").addEventListener("submit", event => {
 // CUSTOMER ACCOUNT: PHP + MYSQL REGISTRATION
 
 const REGISTER_API =
-  "https://tamubites.rf.gd/api/register.php";
+  "https://tamubites.rf.gd/api/test-post.php";
 
 let accountMode = "login";
 
