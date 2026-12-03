@@ -81,7 +81,52 @@
 
   <div class="modal" id="checkoutModal"><button class="modal-close" data-close="checkoutModal">×</button><p class="eyebrow dark">ALMOST THERE</p><h3>Complete your order</h3><form id="checkoutForm"><label>Your name<input name="customer" required placeholder="Full name"></label><label>Phone number<input name="phone" type="tel" required placeholder="+254..."></label><label>Delivery location<input name="location" required placeholder="Estate, street or pickup"></label><label>Payment method<select name="payment" required><option value="">Select payment</option><option>M-Pesa</option><option>Cash</option><option>Card</option></select></label><div class="total-line"><span>Order total</span><strong id="checkoutTotal">KSh 0</strong></div><button class="btn btn-dark full-width">Place demo order</button><p class="fine-print">No real payment is taken. M-Pesa and card payments will be connected securely in the backend stage.</p></form></div>
 
-  <div class="modal" id="accountModal"><button class="modal-close" data-close="accountModal">×</button><p class="eyebrow dark">WELCOME TO TAMU BITES</p><h3>Your account</h3><div class="account-tabs"><button class="active" data-tab="login">Sign in</button><button data-tab="register">Create account</button></div><form id="accountForm"><label id="accountNameWrap" class="hidden">Full name<input name="name" placeholder="Your name"></label><label>Email address<input name="email" type="email" required placeholder="you@example.com"></label><label>Password<input name="password" type="password" required minlength="6" placeholder="At least 6 characters"></label><button class="btn btn-dark full-width" id="accountSubmit">Sign in</button><p class="fine-print">Frontend preview only. Real accounts and secure password storage are added with PHP and MySQL.</p></form></div>
+  
+<div class="modal" id="accountModal">
+  <button class="modal-close" data-close="accountModal">×</button>
+
+  <p class="eyebrow dark">WELCOME TO TAMU BITES</p>
+  <h3>Your account</h3>
+
+  <div class="account-tabs">
+    <button class="active" data-tab="login">Sign in</button>
+    <button data-tab="register">Create account</button>
+  </div>
+
+  <form id="accountForm">
+
+    <label id="accountNameWrap" class="hidden">
+      Full name
+      <input name="full_name" type="text" placeholder="Your full name">
+    </label>
+
+    <label id="accountPhoneWrap" class="hidden">
+      Phone number
+      <input name="phone" type="tel" placeholder="0712345678">
+    </label>
+
+    <label>
+      Email address
+      <input name="email" type="email" required placeholder="you@example.com">
+    </label>
+
+    <label>
+      Password
+      <input name="password" type="password" required minlength="6"
+             placeholder="At least 6 characters">
+    </label>
+
+    <button class="btn btn-dark full-width" id="accountSubmit" type="submit">
+      Sign in
+    </button>
+
+    <p class="fine-print" id="accountMessage" aria-live="polite">
+      Create an account to enjoy the Tamu Bites experience.
+    </p>
+
+  </form>
+</div>
+  
 
   <div class="toast" id="toast" role="status"></div>
   <script src="script.js"></script>
