@@ -138,7 +138,6 @@ document.getElementById("trackingForm").addEventListener("submit", event => {
 
 // CUSTOMER ACCOUNT: PHP + MYSQL REGISTRATION
 
-const REGISTER_API =
   const REGISTER_API = "/api/register.php";
 
 let accountMode = "login";
