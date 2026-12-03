@@ -135,19 +135,117 @@ document.getElementById("trackingForm").addEventListener("submit", event => {
   const order = orders.find(item => item.code === code);
   document.getElementById("trackingResult").textContent = order ? `${order.code}: ${order.status} · ${money(order.total)}` : "Order not found in this browser. Check the reference and try again.";
 });
+
+// CUSTOMER ACCOUNT: PHP + MYSQL REGISTRATION
+
+const REGISTER_API =
+  "https://tamubites.rf.gd/api/register.php";
+
 let accountMode = "login";
-document.querySelectorAll("[data-tab]").forEach(button => button.addEventListener("click", () => {
-  accountMode = button.dataset.tab;
-  document.querySelectorAll("[data-tab]").forEach(tab => tab.classList.toggle("active", tab === button));
-  document.getElementById("accountNameWrap").classList.toggle("hidden", accountMode !== "register");
-  document.getElementById("accountSubmit").textContent = accountMode === "login" ? "Sign in" : "Create account";
-}));
-document.getElementById("accountForm").addEventListener("submit", event => {
-  event.preventDefault();
-  showToast("Account screens are a frontend preview. Secure login comes in the PHP + MySQL stage.");
-  event.target.reset();
-  closePanels();
+
+const accountForm = document.getElementById("accountForm");
+const accountNameWrap = document.getElementById("accountNameWrap");
+const accountPhoneWrap = document.getElementById("accountPhoneWrap");
+const accountSubmit = document.getElementById("accountSubmit");
+const accountMessage = document.getElementById("accountMessage");
+
+const fullNameInput = accountForm.elements["full_name"];
+const phoneInput = accountForm.elements["phone"];
+
+function setAccountMode(mode) {
+  accountMode = mode;
+
+  document.querySelectorAll("[data-tab]").forEach(tab => {
+    tab.classList.toggle("active", tab.dataset.tab === mode);
+  });
+
+  const registering = mode === "register";
+
+  accountNameWrap.classList.toggle("hidden", !registering);
+  accountPhoneWrap.classList.toggle("hidden", !registering);
+
+  fullNameInput.required = registering;
+  phoneInput.required = registering;
+
+  accountSubmit.textContent = registering
+    ? "Create account"
+    : "Sign in";
+
+  accountMessage.textContent = registering
+    ? "Enter your details to create your Tamu Bites account."
+    : "Customer login will be connected in the next stage.";
+}
+
+document.querySelectorAll("[data-tab]").forEach(button => {
+  button.addEventListener("click", () => {
+    setAccountMode(button.dataset.tab);
+  });
 });
+
+accountForm.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  // Login will use a separate PHP endpoint.
+  if (accountMode === "login") {
+    showToast("Customer login is the next development stage.");
+    return;
+  }
+
+  const formData = new FormData(accountForm);
+
+  const customer = {
+    full_name: formData.get("full_name").trim(),
+    phone: formData.get("phone").trim(),
+    email: formData.get("email").trim(),
+    password: formData.get("password")
+  };
+
+  accountSubmit.disabled = true;
+  accountSubmit.textContent = "Creating account...";
+  accountMessage.textContent = "Connecting securely to Tamu Bites...";
+
+  try {
+    const response = await fetch(REGISTER_API, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(customer)
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || result.success !== true) {
+      throw new Error(result.message || "Registration failed.");
+    }
+
+    accountMessage.textContent =
+      result.message || "Your account was created successfully.";
+
+    showToast("Welcome to Tamu Bites! Registration successful.");
+
+    accountForm.reset();
+    setAccountMode("login");
+
+    setTimeout(() => {
+      closePanels();
+    }, 1500);
+
+  } catch (error) {
+    console.error("Registration error:", error);
+
+    accountMessage.textContent =
+      error.message || "Unable to connect. Please try again.";
+
+    showToast("Registration failed. Please check your details.");
+
+  } finally {
+    accountSubmit.disabled = false;
+    accountSubmit.textContent =
+      accountMode === "register" ? "Create account" : "Sign in";
+  }
+});
+  
 document.getElementById("menuToggle").addEventListener("click", () => document.getElementById("mainNav").classList.toggle("open"));
 document.querySelectorAll(".main-nav a").forEach(link => link.addEventListener("click", () => document.getElementById("mainNav").classList.remove("open")));
 document.getElementById("year").textContent = new Date().getFullYear();
