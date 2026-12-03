@@ -206,12 +206,12 @@ accountForm.addEventListener("submit", async event => {
 
   try {
     const response = await fetch(REGISTER_API, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(customer)
-    });
+  method: "POST",
+  headers: {
+    "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+  },
+  body: new URLSearchParams(customer).toString()
+});
 
     const result = await response.json();
 
